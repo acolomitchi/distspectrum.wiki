@@ -16,6 +16,25 @@
 
 <sub>If time will allow (and there'd be any interests from others), &lt;&lt;THIS will be replaced by a link to the user guide>> </sub>
 
+# Some notes
+
+## How many distances are enough?
+
+The distribution of distances between two random points in a box (not necessary unit-box) is known as close formula up to [three dimensions](https://people.kth.se/~johanph/habc.pdf) while at [4 and 5 dimensions (and, I assume, higher) don't](https://people.kth.se/~johanph/h45.pdf).<br>Since the base code should work in higher dimensions without change, I went of the path of generating the "baseline" distribution the same way as the rest: by "experimentally" extracting the distance distribution of a random-uniform distribution of points within the (potentially n-dim) box.<br>
+But then... how many points in the "baseline point cluster" would be enough? Actually, the better question is "how many randomly chosen distances would result in a histogram close enough to the theoretical one"? Now, for the purpose of "exploring", getting an exact value (based on a "close enough" precision) would be an overkill, therefore I relied on the "eye test" - how many distances to consider to have a distance distribution which is smooth enough. Around 16&middot;10<sup>6</sup> seems to be a maximal value for good enough, the 4&middot;10<sup>6</sup> is acceptable. The application allows the user to consider if s/he wants to compute the exhaustive set of all distances or only a certain count of them - there the checkbox/spinbox group in the upper-right.
+
+Below, the screen captures for the exhaustive vs 16&middot;<sup>6</sup> for the about 24000 points (in 12 clusters) shown by the mid-panel:
+
+* All distances considered
+
+  ![exhaustive set of distances](https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/12-exhaustive.png)
+
+* Only 16M distances considered for the distribution
+
+  ![16M random distances](https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/12-16M.png)
+
+
+
 # Some words on the design
 
 I wanted some code I can reuse in other (than Qt/2D) contexts, just in case the exploration turns something interesting and I'd need to get explore it further on non-GUI conditions.<br>
@@ -36,4 +55,3 @@ The `src/model` contains the (templated) classes to do it. Notable:
  - files `view/PointCluster[.hpp/.cpp]` - the `PointCluster` class that wraps/adapts a `npoint_grp<C, DIM, Transform>` to the Qt slot/signals
  - files `view/cloudmodel[.hpp/.cpp]` - the `CloudModel` class adapts a `bbox_npoint_cloud<Supplier, CoordType, DIM>` to the Qt slot/signals. It also acts as the "Model" of the GUI part (Model as the M in MVC).
 
-*Note:* The distribution of distances between two random points in a box (not necessary unit-box) is known as close formula up to [three dimensions](https://people.kth.se/~johanph/habc.pdf) while at [4 and 5 dimensions (and, I assume, higher) don't](https://people.kth.se/~johanph/h45.pdf).<br>Since the base code should work in higher dimensions without change, I went of the path of generating the "baseline" distribution the same way as the rest: by "experimentally" extracting the distance distribution of a random-uniform distribution of points within the (potentially n-dim) box.
