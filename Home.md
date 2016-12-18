@@ -33,7 +33,24 @@ Below, the screen captures for the exhaustive vs 16&middot;<sup>6</sup> for the 
 
   ![16M random distances](https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/12-16M.png)
 
+## Examples of distributions
 
+When I started this toy project, I sort of knew that with 2 clusters the distribution of distances is going to show a peak corresponding the the intra-cluster distances and another one corresponding to inter-cluster distances, but I couldn't imagine exactly what the distance distribution will show in between or how it would look for more than 2 clusters. This was the very purpose of putting together this application. For any others curious enough to be interested but not to the point of compiling/running the app, some screen captures
+
+<table width=100%>
+<tr><th width=50%>no cluster</th><th width=50%>1 cluster ND (normal distributed)</th></tr> 
+<tr><td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/0-clusters.png'></img></td>
+  <td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/1-cluster.png'></img></td></tr>
+<tr><th width=50%>2 clusters ND</th><th width=50%>3 clusters ND</th></tr> 
+<tr><td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/2-clusters.png'></img></td>
+  <td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/3-clusters.png'></img></td></tr>
+<tr><th width=50%>4 clusters ND</th><th width=50%>5 cluster ND</th></tr> 
+<tr><td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/4-clusters.png'></img></td>
+  <td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/5-clusters.png'></img></td></tr>
+<tr><th width=50%>6 clusters ND</th><th width=50%>7 cluster ND</th></tr> 
+<tr><td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/6-clusters.png'></img></td>
+  <td><img src='https://github.com/acolomitchi/distspectrum/blob/master/docs/imgs/7-clusters.png'></img></td></tr>
+</table>
 
 # Some words on the design
 
